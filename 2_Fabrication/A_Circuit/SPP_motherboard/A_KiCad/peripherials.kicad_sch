@@ -1396,28 +1396,10 @@
 		(uuid "3f488732-d0a2-4336-a8b5-fbde2dfd3920")
 	)
 	(junction
-		(at 85.09 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "41bdafeb-fb5e-406f-980d-ef38ea1f3aa0")
-	)
-	(junction
-		(at 66.04 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4d80b151-8ddf-446a-968e-831d17815f5e")
-	)
-	(junction
 		(at 77.47 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5faaee9c-7e27-461d-be3c-07a9250402d4")
-	)
-	(junction
-		(at 69.85 96.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "696bc90d-1ecb-4c5c-9198-649ca581ec31")
 	)
 	(junction
 		(at 45.72 78.74)
@@ -1455,11 +1437,13 @@
 		(color 0 0 0 0)
 		(uuid "cb58bd5e-41af-4eaa-be2d-22f4afd4a205")
 	)
-	(junction
-		(at 85.09 96.52)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ff60fee7-6164-4143-83a5-41f0c91ebc53")
+	(no_connect
+		(at 88.9 63.5)
+		(uuid "92376efa-0279-4733-9740-62b773d5c68d")
+	)
+	(no_connect
+		(at 88.9 81.28)
+		(uuid "f3ec67bc-7ca8-42ea-be24-0ba11daa8720")
 	)
 	(wire
 		(pts
@@ -1543,16 +1527,6 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 63.5) (xy 85.09 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2214463a-1a8b-4a84-95a3-85b95af69e58")
-	)
-	(wire
-		(pts
 			(xy 157.48 73.66) (xy 157.48 60.96)
 		)
 		(stroke
@@ -1593,16 +1567,6 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 63.5) (xy 85.09 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33ed078e-7a57-4c28-8307-e26eb18638d3")
-	)
-	(wire
-		(pts
 			(xy 45.72 68.58) (xy 45.72 69.85)
 		)
 		(stroke
@@ -1610,16 +1574,6 @@
 			(type default)
 		)
 		(uuid "3986afc8-96b7-4e5b-86fd-cb93b012e668")
-	)
-	(wire
-		(pts
-			(xy 66.04 81.28) (xy 88.9 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a7efe53-31cb-4e80-acc3-195858a3618e")
 	)
 	(wire
 		(pts
@@ -1680,16 +1634,6 @@
 			(type default)
 		)
 		(uuid "60940136-741c-4526-a3d0-de99e73d769d")
-	)
-	(wire
-		(pts
-			(xy 85.09 63.5) (xy 88.9 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "60fe017b-0740-4346-805a-ab05e4863f24")
 	)
 	(wire
 		(pts
@@ -1793,26 +1737,6 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 95.25) (xy 85.09 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "944a8702-d3e0-4ce3-90e2-129b573ddc8b")
-	)
-	(wire
-		(pts
-			(xy 66.04 81.28) (xy 66.04 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9db2475a-e8c7-482e-a449-737641735057")
-	)
-	(wire
-		(pts
 			(xy 175.26 60.96) (xy 179.07 60.96)
 		)
 		(stroke
@@ -1873,16 +1797,6 @@
 	)
 	(wire
 		(pts
-			(xy 66.04 95.25) (xy 66.04 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b390e3d3-5e3d-4659-a98b-9b2f5b009b2c")
-	)
-	(wire
-		(pts
 			(xy 77.47 68.58) (xy 88.9 68.58)
 		)
 		(stroke
@@ -1920,16 +1834,6 @@
 			(type default)
 		)
 		(uuid "bc7d25a5-9aba-4731-9431-3cbd2e5e5406")
-	)
-	(wire
-		(pts
-			(xy 66.04 96.52) (xy 69.85 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c09bb910-51a8-4d6e-baf0-15fbf8d7cd95")
 	)
 	(wire
 		(pts
@@ -1983,16 +1887,6 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 81.28) (xy 66.04 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee21efab-2389-4fea-94d1-fcdc98a1a94d")
-	)
-	(wire
-		(pts
 			(xy 133.35 86.36) (xy 132.08 86.36)
 		)
 		(stroke
@@ -2031,9 +1925,9 @@
 		)
 		(uuid "ffe3a90f-9c54-4060-be48-da7ef6872231")
 	)
-	(hierarchical_label "SD_CMD"
+	(hierarchical_label "SD_CS"
 		(shape input)
-		(at 64.77 68.58 180)
+		(at 64.77 66.04 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2053,7 +1947,7 @@
 		)
 		(uuid "4d9f3ead-9bf4-4a57-b47e-18b673227225")
 	)
-	(hierarchical_label "SD_CLK"
+	(hierarchical_label "SD_SCK"
 		(shape input)
 		(at 64.77 73.66 180)
 		(effects
@@ -2064,8 +1958,8 @@
 		)
 		(uuid "5ffda7db-0b72-4801-8fe1-28917abce6ad")
 	)
-	(hierarchical_label "SD_D1"
-		(shape bidirectional)
+	(hierarchical_label "SD_MISO"
+		(shape output)
 		(at 64.77 78.74 180)
 		(effects
 			(font
@@ -2074,28 +1968,6 @@
 			(justify right)
 		)
 		(uuid "64abecf1-21af-437b-a913-71f26be4ea7e")
-	)
-	(hierarchical_label "SD_D2"
-		(shape bidirectional)
-		(at 64.77 63.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "657d4cab-1b84-47fd-a35f-5eb57a32184b")
-	)
-	(hierarchical_label "SD_D0"
-		(shape bidirectional)
-		(at 64.77 81.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "849e6ea5-bd29-450a-974a-333a5a3d7c92")
 	)
 	(hierarchical_label "OLED_DC"
 		(shape input)
@@ -2119,9 +1991,9 @@
 		)
 		(uuid "e5c2af6f-8370-43ab-9ca1-05517a0d6f9a")
 	)
-	(hierarchical_label "SD_D3"
-		(shape bidirectional)
-		(at 64.77 66.04 180)
+	(hierarchical_label "SD_MOSI"
+		(shape input)
+		(at 64.77 68.58 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2475,87 +2347,6 @@
 	)
 	(symbol
 		(lib_id "Diode:ESD9B3.3ST5G")
-		(at 85.09 91.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "69caec3e-6368-442b-be9b-9998246a1085")
-		(property "Reference" "D13"
-			(at 85.598 87.884 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "ESD05V88D-LC"
-			(at 86.614 93.472 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-923"
-			(at 85.09 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/ESD9B-D.PDF"
-			(at 85.09 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "ESD protection diode, 3.3Vrwm, SOD-923"
-			(at 85.09 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "3a572600-ae63-4abc-939d-0574a2857980")
-		)
-		(pin "1"
-			(uuid "986955f2-b7d1-4d08-adbc-7b091ed52d4b")
-		)
-		(instances
-			(project "SPP_motherboard"
-				(path "/ec6b12fc-0533-4d35-b086-6bad91d78f49/c694b86b-cbbe-48ed-bedd-94ddc24a2e86"
-					(reference "D13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:ESD9B3.3ST5G")
 		(at 73.66 91.44 90)
 		(unit 1)
 		(body_style 1)
@@ -2713,88 +2504,6 @@
 			(project "SPP_motherboard"
 				(path "/ec6b12fc-0533-4d35-b086-6bad91d78f49/c694b86b-cbbe-48ed-bedd-94ddc24a2e86"
 					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:ESD9B3.3ST5G")
-		(at 66.04 91.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "995edd14-b250-4b72-b2f7-6f852276a3d9")
-		(property "Reference" "D8"
-			(at 66.548 87.884 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "ESD05V88D-LC"
-			(at 68.58 92.7099 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-923"
-			(at 66.04 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/ESD9B-D.PDF"
-			(at 66.04 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "ESD protection diode, 3.3Vrwm, SOD-923"
-			(at 66.04 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "66198bc3-5851-420f-bd9e-fccd65c652e9")
-		)
-		(pin "1"
-			(uuid "2bceca20-0718-4160-9dd7-ae94a0b1d63c")
-		)
-		(instances
-			(project "SPP_motherboard"
-				(path "/ec6b12fc-0533-4d35-b086-6bad91d78f49/c694b86b-cbbe-48ed-bedd-94ddc24a2e86"
-					(reference "D8")
 					(unit 1)
 				)
 			)

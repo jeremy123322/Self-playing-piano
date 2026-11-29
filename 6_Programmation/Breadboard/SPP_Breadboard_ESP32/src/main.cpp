@@ -1,225 +1,328 @@
 
 #include <Arduino.h>
 #include <TFT_eSPI.h>
-#include <math.h>
+#include "SdFat.h"
+
+// ---------------- DISPLAY ----------------
 
 TFT_eSPI tft = TFT_eSPI();
+
+// ---------------- SD SOFTWARE SPI ----------------
+
+#define SD_CS 27
+#define SD_MISO 32
+#define SD_MOSI 13
+#define SD_SCK 14
+
+SoftSpiDriver<SD_MISO, SD_MOSI, SD_SCK> softSpi;
+
+#define SD_CONFIG SdSpiConfig( \
+    SD_CS, DEDICATED_SPI, SD_SCK_MHZ(0), &softSpi)
+
+// FAT16/FAT32 filesystem
+SdFat32 sd;
+
+File32 root;
+File32 entry;
+File32 textFile;
+
+// ---------------- COLORS ----------------
 
 #define BLACK TFT_BLACK
 #define CYAN 0x07FF
 #define GREEN 0x07E0
 #define PURPLE 0xA81F
-#define BLUE 0x039F
-#define WHITE TFT_WHITE
 #define GREY 0x4208
-#define ORANGE 0xFD20
+#define WHITE TFT_WHITE
+#define RED TFT_RED
 
-float radarAngle = 0;
-float wavePhase = 0;
+// ---------------- DISPLAY FUNCTIONS ----------------
 
-unsigned long lastStats = 0;
-unsigned long startTime;
-
-const int radarX = 65;
-const int radarY = 116;
-const int radarR = 43;
-
-struct Target
-{
-  float angle;
-  float distance;
-};
-
-Target targets[5];
-
-void drawHeader()
+void header(const char *title)
 {
   tft.fillScreen(BLACK);
 
-  tft.setTextColor(CYAN, BLACK);
   tft.setTextSize(2);
+  tft.setTextColor(CYAN, BLACK);
   tft.setCursor(10, 8);
-  tft.print("CYBERCORE");
+  tft.println("CYBERCORE");
 
   tft.setTextSize(1);
   tft.setTextColor(GREY, BLACK);
-  tft.setCursor(11, 28);
-  tft.print("ESP32 SYSTEM MONITOR");
+  tft.setCursor(11, 29);
+  tft.println(title);
 
   tft.drawFastHLine(10, 42, 220, CYAN);
-
-  tft.drawRoundRect(8, 50, 114, 126, 7, CYAN);
-  tft.drawRoundRect(127, 50, 105, 126, 7, PURPLE);
-
-  tft.setTextColor(CYAN, BLACK);
-  tft.setCursor(16, 56);
-  tft.print("RADAR");
-
-  tft.setTextColor(PURPLE, BLACK);
-  tft.setCursor(136, 56);
-  tft.print("SYSTEM");
-
-  tft.drawRoundRect(8, 183, 224, 43, 6, BLUE);
-
-  tft.setTextColor(BLUE, BLACK);
-  tft.setCursor(16, 188);
-  tft.print("SIGNAL ANALYSIS");
-
-  tft.drawFastHLine(10, 231, 220, CYAN);
-
-  tft.setTextColor(GREY, BLACK);
-  tft.setCursor(12, 234);
-  tft.print("CORE 01");
-
-  tft.setTextColor(GREEN, BLACK);
-  tft.setCursor(173, 234);
-  tft.print("ONLINE");
 }
 
-void initTargets()
+void showError(const char *message)
 {
-  for (int i = 0; i < 5; i++)
+  header("SYSTEM ERROR");
+
+  tft.setTextColor(RED, BLACK);
+  tft.setCursor(10, 65);
+  tft.println(message);
+
+  while (true)
   {
-    targets[i].angle = random(0, 360);
-    targets[i].distance = random(15, 90) / 100.0;
+    delay(1000);
   }
 }
 
-void drawRadar()
+// ---------------- DIRECTORY BROWSER ----------------
+
+void createReadme()
 {
-  tft.fillRect(12, 70, 107, 103, BLACK);
 
-  tft.drawCircle(radarX, radarY, radarR, GREEN);
-  tft.drawCircle(radarX, radarY, radarR * 0.66, GREY);
-  tft.drawCircle(radarX, radarY, radarR * 0.33, GREY);
+  Serial.println("Creating README.TXT...");
 
-  tft.drawFastHLine(radarX - radarR, radarY,
-                    radarR * 2, GREY);
+  File32 file;
 
-  tft.drawFastVLine(radarX, radarY - radarR,
-                    radarR * 2, GREY);
-
-  float a = radarAngle * PI / 180.0;
-
-  int sx = radarX + cos(a) * radarR;
-  int sy = radarY + sin(a) * radarR;
-
-  tft.drawLine(radarX, radarY, sx, sy, CYAN);
-  tft.fillCircle(radarX, radarY, 3, CYAN);
-
-  for (int i = 0; i < 5; i++)
+  // Create or overwrite README.TXT
+  if (!file.open("/README.TXT",
+                 O_WRONLY | O_CREAT | O_TRUNC))
   {
-    float ta = targets[i].angle * PI / 180.0;
 
-    int tx = radarX +
-             cos(ta) * radarR * targets[i].distance;
-
-    int ty = radarY +
-             sin(ta) * radarR * targets[i].distance;
-
-    tft.fillCircle(tx, ty, 2, GREEN);
+    Serial.println("ERROR: Cannot create README!");
+    return;
   }
 
-  radarAngle += 3;
+  file.println("================================");
+  file.println("       CYBERCORE SYSTEM");
+  file.println("================================");
+  file.println();
 
-  if (radarAngle >= 360)
-  {
-    radarAngle = 0;
-    initTargets();
-  }
+  file.println("Welcome to CYBERCORE!");
+  file.println();
+
+  file.println("SYSTEM INFORMATION");
+  file.println("------------------");
+  file.println("Processor: ESP32");
+  file.println("Display: ST7789");
+  file.println("Resolution: 240x240");
+  file.println("Storage: Micro SD");
+  file.println("Communication: SPI");
+  file.println();
+
+  file.println("HARDWARE STATUS");
+  file.println("------------------");
+  file.println("Display: ONLINE");
+  file.println("SD Card: ONLINE");
+  file.println("Software SPI: ACTIVE");
+  file.println();
+
+  file.println("SYSTEM VERSION: 1.0");
+  file.println();
+  file.println("CYBERCORE INITIALIZED.");
+  file.println("Have a nice day!");
+
+  file.close();
+
+  Serial.println("README.TXT successfully created!");
 }
 
-void drawStats()
+void showDirectory()
 {
-  uint32_t freeMem = ESP.getFreeHeap();
-  uint32_t uptime = (millis() - startTime) / 1000;
+  header("SD CARD CONTENTS");
 
-  tft.fillRect(133, 75, 93, 92, BLACK);
+  if (!root.open("/"))
+  {
+    showError("Cannot open root!");
+  }
 
   tft.setTextSize(1);
 
-  tft.setTextColor(WHITE, BLACK);
-  tft.setCursor(136, 80);
-  tft.print("FREE HEAP");
+  int y = 52;
+  int count = 0;
+
+  while (entry.openNext(&root, O_RDONLY))
+  {
+
+    if (y > 208)
+    {
+      entry.close();
+      break;
+    }
+
+    char filename[64];
+
+    entry.getName(filename, sizeof(filename));
+
+    tft.setCursor(12, y);
+
+    if (entry.isDir())
+    {
+      tft.setTextColor(PURPLE, BLACK);
+      tft.print("[DIR] ");
+    }
+    else
+    {
+      tft.setTextColor(GREEN, BLACK);
+      tft.print("[FILE] ");
+    }
+
+    tft.setTextColor(WHITE, BLACK);
+    tft.print(filename);
+
+    if (!entry.isDir())
+    {
+      tft.setTextColor(GREY, BLACK);
+      tft.setCursor(12, y + 10);
+      tft.print(entry.fileSize());
+      tft.print(" bytes");
+      y += 27;
+    }
+    else
+    {
+      y += 17;
+    }
+
+    entry.close();
+    count++;
+  }
+
+  root.close();
+
+  tft.drawFastHLine(10, 222, 220, CYAN);
 
   tft.setTextColor(CYAN, BLACK);
-  tft.setCursor(136, 94);
-  tft.print(freeMem / 1024);
-  tft.print(" KB");
+  tft.setCursor(12, 228);
+  tft.print("FILES: ");
+  tft.print(count);
 
-  tft.setTextColor(WHITE, BLACK);
-  tft.setCursor(136, 114);
-  tft.print("UPTIME");
-
-  tft.setTextColor(GREEN, BLACK);
-  tft.setCursor(136, 128);
-  tft.print(uptime);
-  tft.print(" SEC");
-
-  tft.setTextColor(WHITE, BLACK);
-  tft.setCursor(136, 149);
-  tft.print("CPU");
-
-  tft.setTextColor(ORANGE, BLACK);
-  tft.setCursor(160, 149);
-  tft.print(ESP.getCpuFreqMHz());
-  tft.print(" MHz");
+  delay(4000);
 }
 
-void drawWaveform()
+// ---------------- TEXT FILE READER ----------------
+
+void displayTextFile(const char *path)
 {
-  tft.fillRect(14, 201, 212, 19, BLACK);
 
-  for (int x = 18; x < 225; x += 20)
+  header("FILE READER");
+
+  if (!textFile.open(path, O_RDONLY))
   {
-    tft.drawFastVLine(x, 202, 16, GREY);
+    showError("Cannot open README.TXT");
   }
 
-  for (int x = 0; x < 195; x++)
+  tft.setTextSize(1);
+  tft.setTextColor(WHITE, BLACK);
+
+  const int MAX_COLS = 36;
+  const int MAX_ROWS = 16;
+
+  char line[MAX_COLS + 1];
+
+  int col = 0;
+  int row = 0;
+
+  auto printLine = [&]()
   {
-    float y1 = sin((x + wavePhase) * 0.09) * 6;
-    float y2 = sin((x + wavePhase) * 0.035) * 3;
+    line[col] = '\0';
 
-    int y = 211 + y1 + y2;
+    tft.setCursor(8, 48 + row * 10);
+    tft.print(line);
 
-    int nextY = 211 +
-                sin((x + 1 + wavePhase) * 0.09) * 6 +
-                sin((x + 1 + wavePhase) * 0.035) * 3;
+    col = 0;
+    row++;
 
-    tft.drawLine(18 + x, y, 19 + x, nextY, CYAN);
+    if (row >= MAX_ROWS)
+    {
+      delay(3000);
+
+      tft.fillRect(0, 44, 240, 184, BLACK);
+
+      row = 0;
+    }
+  };
+
+  while (textFile.available())
+  {
+
+    char c = textFile.read();
+
+    if (c == '\r')
+    {
+      continue;
+    }
+
+    if (c == '\n')
+    {
+      printLine();
+      continue;
+    }
+
+    line[col++] = c;
+
+    if (col >= MAX_COLS)
+    {
+      printLine();
+    }
   }
 
-  wavePhase += 2;
+  if (col > 0)
+  {
+    printLine();
+  }
+
+  textFile.close();
+
+  delay(3000);
 }
+
+// ---------------- SETUP ----------------
 
 void setup()
 {
+
   Serial.begin(115200);
 
+  // Initialize display
   tft.init();
   tft.setRotation(0);
   tft.fillScreen(BLACK);
 
-  randomSeed(analogRead(34));
+  header("INITIALIZING...");
 
-  startTime = millis();
+  tft.setTextColor(GREEN, BLACK);
+  tft.setCursor(10, 65);
+  tft.println("DISPLAY ONLINE");
 
-  initTargets();
-  drawHeader();
+  // Initialize SD card
+  pinMode(SD_CS, OUTPUT);
+  digitalWrite(SD_CS, HIGH);
 
-  Serial.println("CYBERCORE ONLINE");
+  delay(100);
+
+  if (!sd.begin(SD_CONFIG))
+  {
+    showError("SD INIT FAILED!");
+  }
+  // Create README
+  createReadme();
+
+  // Now browse the SD card
+  showDirectory();
+
+  // Read README
+  displayTextFile("/README.TXT");
+
+  Serial.println("SD CARD ONLINE");
+
+  header("SYSTEM READY");
+
+  tft.setTextColor(GREEN, BLACK);
+  tft.setCursor(10, 70);
+  tft.println("SD READ COMPLETE");
+
+  tft.setTextColor(CYAN, BLACK);
+  tft.setCursor(10, 100);
+  tft.println("CYBERCORE ONLINE");
 }
+
+// ---------------- LOOP ----------------
 
 void loop()
 {
-  drawRadar();
-  drawWaveform();
-
-  if (millis() - lastStats > 500)
-  {
-    drawStats();
-    lastStats = millis();
-  }
-
-  delay(35);
+  // Ready for interactive file browser
 }
