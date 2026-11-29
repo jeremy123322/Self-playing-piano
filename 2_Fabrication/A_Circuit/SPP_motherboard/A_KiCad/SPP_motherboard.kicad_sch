@@ -4,6 +4,11 @@
 	(generator_version "10.0")
 	(uuid "ec6b12fc-0533-4d35-b086-6bad91d78f49")
 	(paper "A4")
+	(title_block
+		(title "SPP_Motherboard")
+		(date "20.11.2026")
+		(rev "V1")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x10_Pin"
 			(pin_names
